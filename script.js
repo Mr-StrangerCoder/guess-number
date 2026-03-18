@@ -1,5 +1,6 @@
 'use strict';
-  let number = Math.random()
+  const secretNumber =Math.trunc( Math.random()*20)+1;
+  document.querySelector(".number").textContent = secretNumber 
 
 function checkButton(){
     let guess = Number(document.querySelector('.guess').value)
@@ -10,4 +11,6 @@ function checkButton(){
     }
 }
 
-document.querySelector('.check').addEventListener('click', checkButton)
+// document.querySelector('.check').addEventListener('click', checkButton)
+
+console.log(secretNumber )
