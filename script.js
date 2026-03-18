@@ -1,10 +1,12 @@
 'use strict';
-const secretNumber = Math.trunc(Math.random() * 20) + 1;
+let secretNumber = Math.trunc(Math.random() * 20) + 1;
 let score = 20;
+let highScore = 0
 
 
 
 document.querySelector('.check').addEventListener("click", function () {
+
     let guess = Number(document.querySelector('.guess').value)
 
     if (!guess) {
@@ -17,6 +19,14 @@ document.querySelector('.check').addEventListener("click", function () {
 
         document.querySelector(".number").textContent = secretNumber
 
+        document.querySelector('.guess').value = ""
+
+        if (score > highScore) {
+            highScore = score
+            document.querySelector(".highscore").textContent = highScore
+        }
+
+
     }
     else if (guess > secretNumber) {
 
@@ -25,9 +35,13 @@ document.querySelector('.check').addEventListener("click", function () {
             score--
             document.querySelector(".score").textContent = score;
 
-        }else{
+            document.querySelector('.guess').value = ""
+
+        } else {
             document.querySelector(".message").textContent = "Lost game"
             document.querySelector(".score").textContent = 0;
+
+            document.querySelector('.guess').value = ""
 
         }
 
@@ -38,20 +52,24 @@ document.querySelector('.check').addEventListener("click", function () {
             score--
             document.querySelector(".score").textContent = score;
 
-        }else{
+            document.querySelector('.guess').value = ""
+
+        } else {
             document.querySelector(".message").textContent = "Lost game"
             document.querySelector(".score").textContent = 0;
+
+            document.querySelector('.guess').value = ""
 
         }
     }
 
 })
 
-document.querySelector(".again").addEventListener('click', function(){
-    location.reload();
-})
-
-
-// document.querySelector('.check').addEventListener('click', checkButton)
-
-console.log(secretNumber)
+document.querySelector('.again').addEventListener('click', function () {
+    score = 20;
+    secretNumber = Math.trunc(Math.random() * 20) + 1;
+    document.querySelector('.message').textContent = 'Start guessing...'
+    document.querySelector('.score').textContent = score;
+    document.querySelector('.number').textContent = '?';
+    document.querySelector('.guess').value = '';
+});
